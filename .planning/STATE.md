@@ -3,12 +3,12 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: — Flight Controls Redesign
 status: unknown
-last_updated: "2026-03-21T19:05:19.758Z"
+last_updated: "2026-03-21T19:10:37.926Z"
 progress:
   total_phases: 1
   completed_phases: 0
   total_plans: 3
-  completed_plans: 1
+  completed_plans: 2
 ---
 
 # Project State
@@ -16,7 +16,7 @@ progress:
 ## Current Position
 
 Phase: 07 (flight-controls) — EXECUTING
-Plan: 2 of 3
+Plan: 3 of 3
 
 ## Key Context
 
@@ -33,6 +33,7 @@ Plan: 2 of 3
 - [Phase 07]: GRAVITY reduced from 20 to 9.8 balanced by HOVER_THRUST for auto-hover equilibrium
 - [Phase 07]: Per-class drag replaced with global HORIZONTAL/VERTICAL/ANGULAR_DRAG constants
 - [Phase 07]: Soft landing: low-speed terrain contact = safe landing, high-speed/shot-down = crash
+- [Phase 07]: WASD=flight, RFEQ=movement for P1; Arrows=flight, Numpad=movement for P2; velocity-driven visual tilt
 
 ## Architecture Notes
 
