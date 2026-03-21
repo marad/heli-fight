@@ -14,7 +14,7 @@ Heli-Fight is a browser-based 3D split-screen helicopter combat game for two pla
 - [x] **Phase 2: Procedural World** - Terrain generation with mountains, valleys, and destructible ground structures
 - [x] **Phase 3: Helicopter Flight** - Flyable helicopters with sim-lite physics, 2-3 classes, and dual-player keyboard input
 - [x] **Phase 4: Weapons & Combat** - Machine guns, rockets, collision detection, damage, destruction effects, and respawn
-- [ ] **Phase 5: HUD & Interface** - Per-player health, ammo, score, crosshair, radar, altitude, and controls overlay
+- [x] **Phase 5: HUD & Interface** - Per-player health, ammo, score, crosshair, radar, altitude, and controls overlay
 - [ ] **Phase 6: Game Loop & Flow** - Scoring system, win conditions, class selection, pause, restart, and post-match stats
 
 ## Phase Details
@@ -94,7 +94,12 @@ Heli-Fight is a browser-based 3D split-screen helicopter combat game for two pla
   3. A radar/minimap in each viewport shows the opponent's position and ground target locations
   4. An altitude indicator is visible in each viewport and updates in real-time during flight
   5. A controls reference overlay is shown at game start explaining the key bindings for both players
-**Plans**: TBD
+**Plans**:
+  1. HUD Container & Health Bar — Per-viewport overlay structure, health bar with color transitions [`heli-fight-hp01`]
+  2. Ammo Display & Crosshair — MG/rocket ammo indicators, reload bar, centered crosshair [`heli-fight-hp02`]
+  3. Radar/Minimap — Canvas 2D circular minimap with opponent, buildings, heading-up rotation [`heli-fight-hp03`]
+  4. Score, Altitude & Controls Overlay — Score placeholder, AGL altitude readout, startup controls screen [`heli-fight-hp04`]
+  5. HUD Integration & Validation — Death/respawn states, resize, layering, success criteria [`heli-fight-hp05`]
 
 ### Phase 6: Game Loop & Flow
 **Goal**: The game has a complete competitive loop — class selection, scoring, win conditions, post-match stats, pause, and instant restart
@@ -119,7 +124,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 | 2. Procedural World | 4/4 | **Complete** | 2026-03-21 |
 | 3. Helicopter Flight | 5/5 | **Complete** | 2026-03-21 |
 | 4. Weapons & Combat | 5/5 | **Complete** | 2026-03-21 |
-| 5. HUD & Interface | 0/0 | Not started | - |
+| 5. HUD & Interface | 5/5 | **Complete** | 2026-03-21 |
 | 6. Game Loop & Flow | 0/0 | Not started | - |
 
 ---
