@@ -10,8 +10,8 @@ Heli-Fight is a browser-based 3D split-screen helicopter combat game for two pla
 - Integer phases (1, 2, 3): Planned milestone work
 - Decimal phases (2.1, 2.2): Urgent insertions (marked with INSERTED)
 
-- [ ] **Phase 1: Split-Screen Foundation** - Dual-viewport rendering with Three.js scissor/viewport at stable 60fps
-- [ ] **Phase 2: Procedural World** - Terrain generation with mountains, valleys, and destructible ground structures
+- [x] **Phase 1: Split-Screen Foundation** - Dual-viewport rendering with Three.js scissor/viewport at stable 60fps
+- [x] **Phase 2: Procedural World** - Terrain generation with mountains, valleys, and destructible ground structures
 - [ ] **Phase 3: Helicopter Flight** - Flyable helicopters with sim-lite physics, 2-3 classes, and dual-player keyboard input
 - [ ] **Phase 4: Weapons & Combat** - Machine guns, rockets, collision detection, damage, destruction effects, and respawn
 - [ ] **Phase 5: HUD & Interface** - Per-player health, ammo, score, crosshair, radar, altitude, and controls overlay
@@ -28,7 +28,11 @@ Heli-Fight is a browser-based 3D split-screen helicopter combat game for two pla
   2. Each viewport renders from an independent camera with a different position/angle
   3. Frame rate stays at 60fps with both viewports active (measured via stats overlay or devtools)
   4. Browser window resize correctly adjusts both viewports proportionally
-**Plans**: TBD
+**Plans**:
+  1. Renderer Foundation — HTML entry, Three.js CDN, WebGLRenderer, module structure [`heli-fight-774a`]
+  2. Split-Screen Viewports — Dual cameras, scissor/viewport rendering, visible divider [`heli-fight-6de9`]
+  3. Game Loop and Timing — Fixed timestep, delta clamping, FPS stats overlay [`heli-fight-0b14`]
+  4. Resize Handling and Phase Validation — Responsive resize, event bus, test scene, success criteria [`heli-fight-0b58`]
 
 ### Phase 2: Procedural World
 **Goal**: Every match plays on a unique procedurally generated terrain with buildings that can be targeted and destroyed
@@ -40,7 +44,11 @@ Heli-Fight is a browser-based 3D split-screen helicopter combat game for two pla
   3. Ground structures (buildings) are placed on the terrain surface at appropriate locations
   4. Buildings have at least two visual states (intact and destroyed/rubble) that can be triggered
   5. 60fps is maintained with terrain + structures rendered in both viewports
-**Plans**: TBD
+**Plans**:
+  1. Terrain Generation — Simplex noise heightmap, terrain mesh, vertex coloring, getHeightAt() [`heli-fight-d270`]
+  2. Building Placement & Clustering — Flat-area detection, 2-3 town clusters, 15-25 varied buildings [`heli-fight-be3b`]
+  3. Building Destruction System — Intact/rubble states, debris, destruction API [`heli-fight-5156`]
+  4. Seed System & Phase Validation — Seeded PRNG, URL hash seeds, scene cleanup, success criteria [`heli-fight-4a38`]
 
 ### Phase 3: Helicopter Flight
 **Goal**: Two players can simultaneously fly distinct helicopter classes over the terrain with satisfying sim-lite physics using split keyboard controls
@@ -97,8 +105,8 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Split-Screen Foundation | 0/0 | Not started | - |
-| 2. Procedural World | 0/0 | Not started | - |
+| 1. Split-Screen Foundation | 4/4 | **Complete** | 2026-03-21 |
+| 2. Procedural World | 4/4 | **Complete** | 2026-03-21 |
 | 3. Helicopter Flight | 0/0 | Not started | - |
 | 4. Weapons & Combat | 0/0 | Not started | - |
 | 5. HUD & Interface | 0/0 | Not started | - |
