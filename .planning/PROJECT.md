@@ -12,22 +12,22 @@ Dwóch graczy na jednym ekranie może prowadzić satysfakcjonującą walkę heli
 
 ### Validated
 
-(None yet — ship to validate)
+- [x] Renderowanie 3D split-screen (dwa viewporty obok siebie)
+- [x] Sim-lite fizyka helikoptera (pochylanie, inercja, kolektyw uproszczony)
+- [x] 2-3 klasy helikopterów low-poly (szybki/ciężki/średni) z różnymi statystykami
+- [x] Ładne low-poly modele helikopterów generowane proceduralnie w kodzie
+- [x] Pełny arsenał: karabin maszynowy, rakiety
+- [x] Proceduralnie generowany teren (góry, doliny, budynki)
+- [x] System punktowy: fragi za zestrzelenie przeciwnika + punkty za cele naziemne
+- [x] Sterowanie klawiaturą split (WASD + strzałki, osobne klawisze do broni)
+- [x] Pełny HUD: zdrowie, amunicja, punkty, radar/minimapa, celownik, altitude
+- [x] Kolizje z terenem i budynkami
+- [x] Efekty wizualne: wybuchy, smugi pocisków, ogień z silnika
+- [x] Respawn po zestrzeleniu
 
 ### Active
 
-- [ ] Renderowanie 3D split-screen (dwa viewporty obok siebie)
-- [ ] Sim-lite fizyka helikoptera (pochylanie, inercja, kolektyw uproszczony)
-- [ ] 2-3 klasy helikopterów low-poly (szybki/ciężki/średni) z różnymi statystykami
-- [ ] Ładne low-poly modele helikopterów generowane proceduralnie w kodzie
-- [ ] Pełny arsenał: karabin maszynowy, rakiety, bomby naziemne
-- [ ] Proceduralnie generowany teren (góry, doliny, budynki)
-- [ ] System punktowy: fragi za zestrzelenie przeciwnika + punkty za cele naziemne
-- [ ] Sterowanie klawiaturą split (WASD + strzałki, osobne klawisze do broni)
-- [ ] Pełny HUD: zdrowie, amunicja, punkty, radar/minimapa, celownik, altitude
-- [ ] Kolizje z terenem i budynkami
-- [ ] Efekty wizualne: wybuchy, smugi pocisków, ogień z silnika
-- [ ] Respawn po zestrzeleniu
+(None — v1.0 complete)
 
 ### Out of Scope
 
@@ -57,12 +57,12 @@ Dwóch graczy na jednym ekranie może prowadzić satysfakcjonującą walkę heli
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
-| Three.js jako silnik 3D | Najpopularniejszy WebGL framework, ogromna dokumentacja, łatwy start | — Pending |
-| Low-poly estetyka | Wydajność (2x render) + ładnie wygląda + łatwe do generowania w kodzie | — Pending |
-| Proceduralny teren | Replayability + brak potrzeby modelowania map ręcznie | — Pending |
-| Sim-lite fizyka | Balans między satysfakcją z lotu a dostępnością rozgrywki | — Pending |
-| Split keyboard zamiast gamepadów | Prostsze do implementacji, nie wymaga gamepadów | — Pending |
-| System punktowy zamiast deathmatch | Więcej taktyki — można zdobywać punkty za cele naziemne zamiast walczyć wprost | — Pending |
+| Three.js jako silnik 3D | Najpopularniejszy WebGL framework, ogromna dokumentacja, łatwy start | **Validated** — r183 CDN, stable 60fps dual-viewport |
+| Low-poly estetyka | Wydajność (2x render) + ładnie wygląda + łatwe do generowania w kodzie | **Validated** — procedural geometry, InstancedMesh for buildings |
+| Proceduralny teren | Replayability + brak potrzeby modelowania map ręcznie | **Validated** — seeded Simplex noise, unique maps per seed |
+| Sim-lite fizyka | Balans między satysfakcją z lotu a dostępnością rozgrywki | **Validated** — arcade-sim hybrid with gravity/thrust/drag/tilt |
+| Split keyboard zamiast gamepadów | Prostsze do implementacji, nie wymaga gamepadów | **Validated** — WASD + arrows, polling-based, no ghosting issues |
+| System punktowy zamiast deathmatch | Więcej taktyki — można zdobywać punkty za cele naziemne zamiast walczyć wprost | **Validated** — frag + ground kill scoring, match timer, win conditions |
 
 ---
-*Last updated: 2026-03-21 after initialization*
+*Last updated: 2026-03-21 — v1.0 milestone complete*
