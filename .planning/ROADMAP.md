@@ -13,7 +13,7 @@ Heli-Fight is a browser-based 3D split-screen helicopter combat game for two pla
 - [x] **Phase 1: Split-Screen Foundation** - Dual-viewport rendering with Three.js scissor/viewport at stable 60fps
 - [x] **Phase 2: Procedural World** - Terrain generation with mountains, valleys, and destructible ground structures
 - [x] **Phase 3: Helicopter Flight** - Flyable helicopters with sim-lite physics, 2-3 classes, and dual-player keyboard input
-- [ ] **Phase 4: Weapons & Combat** - Machine guns, rockets, collision detection, damage, destruction effects, and respawn
+- [x] **Phase 4: Weapons & Combat** - Machine guns, rockets, collision detection, damage, destruction effects, and respawn
 - [ ] **Phase 5: HUD & Interface** - Per-player health, ammo, score, crosshair, radar, altitude, and controls overlay
 - [ ] **Phase 6: Game Loop & Flow** - Scoring system, win conditions, class selection, pause, restart, and post-match stats
 
@@ -77,7 +77,12 @@ Heli-Fight is a browser-based 3D split-screen helicopter combat game for two pla
   3. Players receive clear visual feedback when taking damage (HUD bar dropping, screen flash) and when at low HP (smoke trail from helicopter)
   4. Destroying a helicopter triggers an explosion particle effect; the destroyed player respawns after a brief delay with temporary invulnerability
   5. 60fps is maintained during active combat with multiple projectiles and effects on screen
-**Plans**: TBD
+**Plans**:
+  1. Weapon Input & Constants — Key bindings, weapon/damage/health constants, input extension [`heli-fight-wp01`]
+  2. Projectile System — MG tracers, rockets, object pools, firing logic, ammo management [`heli-fight-wp02`]
+  3. Health & Damage — Hit detection, damage application, helicopter/building destruction [`heli-fight-wp03`]
+  4. Visual Effects — Explosions, smoke trails, damage flash [`heli-fight-wp04`]
+  5. Combat Integration & Validation — Full combat loop, cleanup, success criteria [`heli-fight-wp05`]
 
 ### Phase 5: HUD & Interface
 **Goal**: Each player has a complete heads-up display providing all tactical information needed to fight effectively
@@ -113,7 +118,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 | 1. Split-Screen Foundation | 4/4 | **Complete** | 2026-03-21 |
 | 2. Procedural World | 4/4 | **Complete** | 2026-03-21 |
 | 3. Helicopter Flight | 5/5 | **Complete** | 2026-03-21 |
-| 4. Weapons & Combat | 0/0 | Not started | - |
+| 4. Weapons & Combat | 5/5 | **Complete** | 2026-03-21 |
 | 5. HUD & Interface | 0/0 | Not started | - |
 | 6. Game Loop & Flow | 0/0 | Not started | - |
 
