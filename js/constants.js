@@ -81,16 +81,38 @@ export const INPUT = Object.freeze({
 });
 
 export const FLIGHT = Object.freeze({
-  GRAVITY: 20,
+  // Core forces
+  GRAVITY: 9.8,              // Reduced from 20 — less punishing
+  HOVER_THRUST: 9.8,         // Exactly cancels gravity at mass=1 (auto-hover equilibrium)
+  THRUST_UP_FORCE: 18,       // Additional lift when holding thrust-up (on top of hover)
+  THRUST_DOWN_FORCE: 14,     // Downward force when holding thrust-down (partially cancels hover)
+
+  // Movement forces
+  FORWARD_FORCE: 40,         // Increased from 30 — more responsive forward motion from pitch
+  LATERAL_FORCE: 28,         // Increased from 20 — more responsive strafing from roll
+  BOOST_MULTIPLIER: 1.5,     // Unchanged
+
+  // Rotation limits and speeds
+  MAX_PITCH: Math.PI / 6,    // 30 degrees
+  MAX_ROLL: Math.PI / 6,     // 30 degrees
+  TILT_RETURN_SPEED: 4.0,    // Increased from 3.0 — snappier return to neutral
+
+  // Damping
+  HORIZONTAL_DRAG: 0.97,     // Per-frame velocity multiplier for X/Z (was cls.drag ~0.92-0.96)
+  VERTICAL_DRAG: 0.985,      // Per-frame velocity multiplier for Y — light damping, hover handles rest
+  ANGULAR_DRAG: 0.90,        // Per-frame angular velocity damping
+
+  // Altitude
   MAX_ALTITUDE: 150,
   ALTITUDE_SLUGGISH_START: 120,
-  FORWARD_FORCE: 30,
-  LATERAL_FORCE: 20,
-  MAX_PITCH: Math.PI / 6,        // 30 degrees
-  MAX_ROLL: Math.PI / 6,         // 30 degrees
-  TILT_RETURN_SPEED: 3.0,        // rad/sec spring-back toward neutral
-  BOOST_MULTIPLIER: 1.5,
-  SPEED_CAP_LERP: 0.1,           // smoothing for speed cap
+
+  // Speed cap
+  SPEED_CAP_LERP: 0.1,
+
+  // Soft landing
+  SOFT_LANDING_HEIGHT: 8,         // Units above terrain where descent clamp begins
+  SOFT_LANDING_MAX_DESCENT: 3,    // Max descent speed (units/sec) within soft-landing zone
+  SOFT_LANDING_SPEED_THRESHOLD: 5, // Horizontal speed below which terrain contact = safe landing (not crash)
 });
 
 export const CHASE_CAM = Object.freeze({
