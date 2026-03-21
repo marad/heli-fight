@@ -3,20 +3,20 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: — Flight Controls Redesign
 status: unknown
-last_updated: "2026-03-21T19:10:37.926Z"
+last_updated: "2026-03-21T19:14:11.784Z"
 progress:
   total_phases: 1
-  completed_phases: 0
+  completed_phases: 1
   total_plans: 3
-  completed_plans: 2
+  completed_plans: 3
 ---
 
 # Project State
 
 ## Current Position
 
-Phase: 07 (flight-controls) — EXECUTING
-Plan: 3 of 3
+Phase: 07 (flight-controls) — COMPLETE (awaiting playtest verification)
+Plan: 3 of 3 (all plans executed)
 
 ## Key Context
 
@@ -34,6 +34,7 @@ Plan: 3 of 3
 - [Phase 07]: Per-class drag replaced with global HORIZONTAL/VERTICAL/ANGULAR_DRAG constants
 - [Phase 07]: Soft landing: low-speed terrain contact = safe landing, high-speed/shot-down = crash
 - [Phase 07]: WASD=flight, RFEQ=movement for P1; Arrows=flight, Numpad=movement for P2; velocity-driven visual tilt
+- [Phase 07]: Dead code cleanup — removed drag, angularDrag, tiltSpeed from HELI_CLASSES
 
 ## Architecture Notes
 
