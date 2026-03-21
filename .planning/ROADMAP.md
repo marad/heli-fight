@@ -60,7 +60,12 @@ Heli-Fight is a browser-based 3D split-screen helicopter combat game for two pla
   3. Releasing all inputs causes the helicopter to drift and lose altitude naturally (gravity + momentum)
   4. Flying into terrain or a building destroys the helicopter (visible crash consequence)
   5. 2-3 visually distinct low-poly helicopter models are generated procedurally in code, each with noticeably different flight characteristics (speed, agility, weight)
-**Plans**: TBD
+**Plans**:
+  1. Input System — Dual-player keyboard input with simultaneous key tracking [`heli-fight-cf7f`]
+  2. Helicopter Models — 3 procedural low-poly helicopter classes with rotor animation [`heli-fight-1489`]
+  3. Flight Physics — Sim-lite helicopter physics with thrust, cyclic, yaw, gravity, inertia [`heli-fight-a400`]
+  4. Chase Camera — Third-person camera per player with smooth follow [`heli-fight-83fa`]
+  5. Collision & Boundaries — Terrain/building collision, world boundaries, crash destruction [`heli-fight-24e8`]
 
 ### Phase 4: Weapons & Combat
 **Goal**: Players can engage in full air-to-air and air-to-ground combat with machine guns and rockets, complete with damage, destruction effects, and respawn
@@ -107,7 +112,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 |-------|----------------|--------|-----------|
 | 1. Split-Screen Foundation | 4/4 | **Complete** | 2026-03-21 |
 | 2. Procedural World | 4/4 | **Complete** | 2026-03-21 |
-| 3. Helicopter Flight | 0/0 | Not started | - |
+| 3. Helicopter Flight | 0/5 | **Planned** | - |
 | 4. Weapons & Combat | 0/0 | Not started | - |
 | 5. HUD & Interface | 0/0 | Not started | - |
 | 6. Game Loop & Flow | 0/0 | Not started | - |
