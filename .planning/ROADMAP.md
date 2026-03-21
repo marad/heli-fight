@@ -15,7 +15,7 @@ Heli-Fight is a browser-based 3D split-screen helicopter combat game for two pla
 - [x] **Phase 3: Helicopter Flight** - Flyable helicopters with sim-lite physics, 2-3 classes, and dual-player keyboard input
 - [x] **Phase 4: Weapons & Combat** - Machine guns, rockets, collision detection, damage, destruction effects, and respawn
 - [x] **Phase 5: HUD & Interface** - Per-player health, ammo, score, crosshair, radar, altitude, and controls overlay
-- [ ] **Phase 6: Game Loop & Flow** - Scoring system, win conditions, class selection, pause, restart, and post-match stats
+- [x] **Phase 6: Game Loop & Flow** - Scoring system, win conditions, class selection, pause, restart, and post-match stats
 
 ## Phase Details
 
@@ -130,7 +130,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 | 3. Helicopter Flight | 5/5 | **Complete** | 2026-03-21 |
 | 4. Weapons & Combat | 5/5 | **Complete** | 2026-03-21 |
 | 5. HUD & Interface | 5/5 | **Complete** | 2026-03-21 |
-| 6. Game Loop & Flow | 0/5 | **Planned** | - |
+| 6. Game Loop & Flow | 5/5 | **Complete** | 2026-03-21 |
 
 ---
 *Created: 2026-03-21*
