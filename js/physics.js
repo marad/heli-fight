@@ -94,7 +94,7 @@ export function updatePhysics(helicopters, dt) {
     // moveLeft/moveRight → force along helicopter's right axis
     // Per D-14: backward speed ~50% of forward, strafe ~70-80% of forward
     const moveForwardInput = (input.moveForward ? 1 : 0) - (input.moveBack ? 0.5 : 0);
-    const moveStrafeInput = (input.moveRight ? 1 : 0) - (input.moveLeft ? 1 : 0);
+    const moveStrafeInput = (input.moveLeft ? 1 : 0) - (input.moveRight ? 1 : 0);
 
     // Compute direction vectors from yaw
     _forwardX = Math.sin(rot.yaw);
@@ -145,18 +145,18 @@ export function updatePhysics(helicopters, dt) {
       vel.z *= scale;
     }
 
-    // ── Integrate velocity → position ──────────────────────────────
-    heli.position.x += vel.x * dt;
-    heli.position.y += vel.y * dt;
-    heli.position.z += vel.z * dt;
-
-    // ── Soft-landing descent clamp ─────────────────────────────────
+    // ── Soft-landing descent clamp (BEFORE integration) ───────────────
     // Near terrain, limit descent speed for gentle approach
     const terrainH = getHeightAt(heli.position.x, heli.position.z);
     const terrainDist = heli.position.y - terrainH;
     if (terrainDist < FLIGHT.SOFT_LANDING_HEIGHT && vel.y < 0) {
       vel.y = Math.max(-FLIGHT.SOFT_LANDING_MAX_DESCENT, vel.y);
     }
+
+    // ── Integrate velocity → position ──────────────────────────────
+    heli.position.x += vel.x * dt;
+    heli.position.y += vel.y * dt;
+    heli.position.z += vel.z * dt;
 
     // ── Altitude ceiling ───────────────────────────────────────────
     if (heli.position.y > FLIGHT.MAX_ALTITUDE) {
