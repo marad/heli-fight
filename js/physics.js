@@ -1,6 +1,6 @@
 /**
  * Flight physics — sim-lite helicopter physics with auto-hover, thrust,
- * cyclic, yaw, gravity, and inertia. Reads player input and updates
+ * direct movement, yaw, gravity, and inertia. Reads player input and updates
  * helicopter state each fixed timestep.
  *
  * Physics model:
@@ -8,7 +8,8 @@
  *   - No input = helicopter floats in place
  *   - Thrust-up adds lift above hover, thrust-down adds descent below hover
  *   - Yaw rotates helicopter heading
- *   - Tilt (cyclic) pitches/rolls the helicopter, generating lateral/forward movement
+ *   - Direct movement: forward/back/strafe apply forces along heading (GTA 5 style)
+ *   - Visual tilt is velocity-driven (cosmetic feedback of actual movement)
  *   - Global drag constants damp velocity (inertia feel)
  *   - Soft-landing descent clamp near terrain
  *   - Speed and altitude caps
@@ -82,64 +83,51 @@ export function updatePhysics(helicopters, dt) {
       angVel.yaw -= cls.yawSpeed * controlFactor * dt;
     }
 
-    // ── Tilt (cyclic) ──────────────────────────────────────────────
-    if (input.tiltLeft) {
-      angVel.roll -= cls.tiltSpeed * controlFactor * dt;
-    }
-    if (input.tiltRight) {
-      angVel.roll += cls.tiltSpeed * controlFactor * dt;
-    }
-
-    // Forward tilt: any tilt input also pushes nose down (visual feedback)
-    const hasTiltInput = input.tiltLeft || input.tiltRight;
-    if (hasTiltInput) {
-      angVel.pitch += cls.tiltSpeed * 0.5 * controlFactor * dt;
-    }
-
-    // ── Apply angular drag (global constant) ───────────────────────
+    // ── Apply angular drag (yaw only — pitch/roll now set directly) ─
     angVel.yaw *= FLIGHT.ANGULAR_DRAG;
-    angVel.pitch *= FLIGHT.ANGULAR_DRAG;
-    angVel.roll *= FLIGHT.ANGULAR_DRAG;
 
-    // ── Integrate angular velocity → rotation ──────────────────────
+    // ── Integrate yaw angular velocity → rotation ──────────────────
     rot.yaw += angVel.yaw * dt;
-    rot.pitch += angVel.pitch * dt;
-    rot.roll += angVel.roll * dt;
 
-    // ── Tilt return (spring-back to neutral) ───────────────────────
-    if (!hasTiltInput && !input.boost) {
-      rot.pitch = lerp(rot.pitch, 0, FLIGHT.TILT_RETURN_SPEED * dt);
-    }
-    if (!input.tiltLeft && !input.tiltRight) {
-      rot.roll = lerp(rot.roll, 0, FLIGHT.TILT_RETURN_SPEED * dt);
-    }
+    // ── Direct movement (replaces tilt-based movement) ─────────────
+    // moveForward/moveBack → force along helicopter's forward axis
+    // moveLeft/moveRight → force along helicopter's right axis
+    // Per D-14: backward speed ~50% of forward, strafe ~70-80% of forward
+    const moveForwardInput = (input.moveForward ? 1 : 0) - (input.moveBack ? 0.5 : 0);
+    const moveStrafeInput = (input.moveRight ? 1 : 0) - (input.moveLeft ? 1 : 0);
 
-    // ── Clamp pitch and roll ───────────────────────────────────────
-    rot.pitch = clamp(rot.pitch, -FLIGHT.MAX_PITCH, FLIGHT.MAX_PITCH);
-    rot.roll = clamp(rot.roll, -FLIGHT.MAX_ROLL, FLIGHT.MAX_ROLL);
-
-    // ── Compute direction vectors from yaw ─────────────────────────
+    // Compute direction vectors from yaw
     _forwardX = Math.sin(rot.yaw);
     _forwardZ = Math.cos(rot.yaw);
     _rightX = Math.cos(rot.yaw);
     _rightZ = -Math.sin(rot.yaw);
 
-    // ── Movement from tilt ─────────────────────────────────────────
-    const pitchForce = Math.sin(rot.pitch) * FLIGHT.FORWARD_FORCE * controlFactor;
-    vel.x += _forwardX * pitchForce * dt;
-    vel.z += _forwardZ * pitchForce * dt;
+    // Apply direct movement forces
+    const forwardForce = moveForwardInput * FLIGHT.FORWARD_FORCE * controlFactor;
+    vel.x += _forwardX * forwardForce * dt;
+    vel.z += _forwardZ * forwardForce * dt;
 
-    const rollForce = Math.sin(rot.roll) * FLIGHT.LATERAL_FORCE * controlFactor;
-    vel.x += _rightX * rollForce * dt;
-    vel.z += _rightZ * rollForce * dt;
+    const lateralForce = moveStrafeInput * FLIGHT.LATERAL_FORCE * controlFactor;
+    vel.x += _rightX * lateralForce * dt;
+    vel.z += _rightZ * lateralForce * dt;
 
-    // ── Boost ──────────────────────────────────────────────────────
-    if (input.boost) {
-      const boostForce = FLIGHT.FORWARD_FORCE * FLIGHT.BOOST_MULTIPLIER * controlFactor;
-      vel.x += _forwardX * boostForce * dt;
-      vel.z += _forwardZ * boostForce * dt;
-      rot.pitch = lerp(rot.pitch, FLIGHT.MAX_PITCH * 0.6, 3.0 * dt);
-    }
+    // ── Visual tilt (cosmetic — velocity-driven per D-15/D-16) ─────
+    // Tilt is derived from current velocity, not input. This means:
+    // - Tilt persists during coasting (heavy momentum from D-11)
+    // - Tilt magnitude reflects actual speed, not just key presses
+    // - Direction changes cause smooth tilt transitions via lerp
+    const localForwardVel = vel.x * _forwardX + vel.z * _forwardZ;
+    const localRightVel = vel.x * _rightX + vel.z * _rightZ;
+
+    const targetPitch = clamp(localForwardVel / cls.maxSpeed, -1, 1) * FLIGHT.MAX_PITCH * 0.8;
+    const targetRoll = clamp(localRightVel / cls.maxSpeed, -1, 1) * FLIGHT.MAX_ROLL * 0.8;
+
+    rot.pitch = lerp(rot.pitch, targetPitch, FLIGHT.TILT_RETURN_SPEED * dt);
+    rot.roll = lerp(rot.roll, targetRoll, FLIGHT.TILT_RETURN_SPEED * dt);
+
+    // ── Clamp pitch and roll ───────────────────────────────────────
+    rot.pitch = clamp(rot.pitch, -FLIGHT.MAX_PITCH, FLIGHT.MAX_PITCH);
+    rot.roll = clamp(rot.roll, -FLIGHT.MAX_ROLL, FLIGHT.MAX_ROLL);
 
     // ── Drag (global constants) ────────────────────────────────────
     vel.x *= FLIGHT.HORIZONTAL_DRAG;

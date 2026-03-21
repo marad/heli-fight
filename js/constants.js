@@ -91,9 +91,8 @@ export const FLIGHT = Object.freeze({
   THRUST_DOWN_FORCE: 14,     // Downward force when holding thrust-down (partially cancels hover)
 
   // Movement forces
-  FORWARD_FORCE: 40,         // Increased from 30 — more responsive forward motion from pitch
-  LATERAL_FORCE: 28,         // Increased from 20 — more responsive strafing from roll
-  BOOST_MULTIPLIER: 1.5,     // Unchanged
+  FORWARD_FORCE: 40,         // Direct forward movement force
+  LATERAL_FORCE: 28,         // Direct strafe force (~70% of forward per D-14)
 
   // Rotation limits and speeds
   MAX_PITCH: Math.PI / 6,    // 30 degrees
