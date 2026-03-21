@@ -19,6 +19,6 @@
 **Plans:** 3 plans
 
 Plans:
-- [ ] 07-01-PLAN.md — Physics model overhaul (auto-hover, gravity, thrust, drag tuning)
-- [ ] 07-02-PLAN.md — Input system redesign (dual-control scheme, new key mappings)
-- [ ] 07-03-PLAN.md — Integration, UI updates, and flight tuning verification
+- [ ] 07-01-PLAN.md — Physics model overhaul (auto-hover, gravity, thrust, drag, soft landing)
+- [ ] 07-02-PLAN.md — Input system redesign (dual-control scheme, velocity-driven tilt, controls overlay)
+- [ ] 07-03-PLAN.md — Integration verification and flight controls playtest
