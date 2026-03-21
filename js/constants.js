@@ -100,9 +100,9 @@ export const FLIGHT = Object.freeze({
   TILT_RETURN_SPEED: 2.5,    // Smooth return to neutral — not too snappy
 
   // Damping
-  HORIZONTAL_DRAG: 0.98,      // Per-frame velocity multiplier for X/Z — smooth coasting
+  HORIZONTAL_DRAG: 0.99,      // Per-frame velocity multiplier for X/Z — heavy inertia, long coast
   VERTICAL_DRAG: 0.985,       // Per-frame velocity multiplier for Y — light damping, hover handles rest
-  ANGULAR_DRAG: 0.93,         // Per-frame angular velocity damping — smoother yaw transitions
+  ANGULAR_DRAG: 0.96,         // Per-frame angular velocity damping — responsive yaw
 
   // Altitude
   MAX_ALTITUDE: 150,
