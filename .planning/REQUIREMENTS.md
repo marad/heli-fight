@@ -115,13 +115,49 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| (populated during roadmap creation) | | |
+| FLGT-01 | Phase 3: Helicopter Flight | Pending |
+| FLGT-02 | Phase 3: Helicopter Flight | Pending |
+| FLGT-03 | Phase 3: Helicopter Flight | Pending |
+| FLGT-04 | Phase 3: Helicopter Flight | Pending |
+| FLGT-05 | Phase 3: Helicopter Flight | Pending |
+| CMBT-01 | Phase 4: Weapons & Combat | Pending |
+| CMBT-02 | Phase 4: Weapons & Combat | Pending |
+| CMBT-03 | Phase 4: Weapons & Combat | Pending |
+| CMBT-04 | Phase 4: Weapons & Combat | Pending |
+| CMBT-05 | Phase 4: Weapons & Combat | Pending |
+| CMBT-06 | Phase 4: Weapons & Combat | Pending |
+| CMBT-07 | Phase 4: Weapons & Combat | Pending |
+| RNDR-01 | Phase 1: Split-Screen Foundation | Pending |
+| RNDR-02 | Phase 3: Helicopter Flight | Pending |
+| RNDR-03 | Phase 3: Helicopter Flight | Pending |
+| RNDR-04 | Phase 2: Procedural World | Pending |
+| RNDR-05 | Phase 2: Procedural World | Pending |
+| RNDR-06 | Phase 2: Procedural World | Pending |
+| RNDR-07 | Phase 4: Weapons & Combat | Pending |
+| RNDR-08 | Phase 4: Weapons & Combat | Pending |
+| HUDS-01 | Phase 5: HUD & Interface | Pending |
+| HUDS-02 | Phase 5: HUD & Interface | Pending |
+| HUDS-03 | Phase 5: HUD & Interface | Pending |
+| HUDS-04 | Phase 5: HUD & Interface | Pending |
+| HUDS-05 | Phase 5: HUD & Interface | Pending |
+| HUDS-06 | Phase 5: HUD & Interface | Pending |
+| HUDS-07 | Phase 5: HUD & Interface | Pending |
+| GAME-01 | Phase 6: Game Loop & Flow | Pending |
+| GAME-02 | Phase 6: Game Loop & Flow | Pending |
+| GAME-03 | Phase 6: Game Loop & Flow | Pending |
+| GAME-04 | Phase 6: Game Loop & Flow | Pending |
+| GAME-05 | Phase 6: Game Loop & Flow | Pending |
+| GAME-06 | Phase 6: Game Loop & Flow | Pending |
+| GAME-07 | Phase 6: Game Loop & Flow | Pending |
+| INPT-01 | Phase 3: Helicopter Flight | Pending |
+| INPT-02 | Phase 3: Helicopter Flight | Pending |
+| INPT-03 | Phase 3: Helicopter Flight | Pending |
 
 **Coverage:**
-- v1 requirements: 30 total
-- Mapped to phases: 0
-- Unmapped: 30
+- v1 requirements: 37 total
+- Mapped to phases: 37
+- Unmapped: 0
 
 ---
 *Requirements defined: 2026-03-21*
-*Last updated: 2026-03-21 after initial definition*
+*Last updated: 2026-03-21 after roadmap creation*
