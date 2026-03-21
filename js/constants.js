@@ -58,25 +58,28 @@ export const BUILDINGS = Object.freeze({
 
 export const INPUT = Object.freeze({
   PLAYER_1_KEYS: Object.freeze({
-    thrustUp: 'KeyW',
+    thrustUp: 'KeyW',       // flight group — WASD=flight per D-02
     thrustDown: 'KeyS',
     yawLeft: 'KeyA',
     yawRight: 'KeyD',
-    tiltLeft: 'KeyG',
-    tiltRight: 'KeyJ',
-    fireMG: 'KeyF',
-    fireRocket: 'KeyV',
+    moveForward: 'KeyR',    // movement group — nearby keys
+    moveBack: 'KeyF',
+    moveLeft: 'KeyQ',
+    moveRight: 'KeyE',
+    fireMG: 'KeyT',         // weapons near movement keys per D-04
+    fireRocket: 'KeyG',
   }),
   PLAYER_2_KEYS: Object.freeze({
-    thrustUp: 'ArrowUp',
+    thrustUp: 'ArrowUp',    // flight group — Arrows=flight per D-03
     thrustDown: 'ArrowDown',
     yawLeft: 'ArrowLeft',
     yawRight: 'ArrowRight',
-    tiltLeft: 'Numpad4',
-    tiltRight: 'Numpad6',
-    boost: 'Numpad0',
-    fireMG: 'Numpad1',
-    fireRocket: 'Numpad2',
+    moveForward: 'Numpad8',  // movement group — numpad
+    moveBack: 'Numpad5',
+    moveLeft: 'Numpad4',
+    moveRight: 'Numpad6',
+    fireMG: 'Numpad7',      // weapons near movement keys per D-04
+    fireRocket: 'Numpad9',
   }),
 });
 

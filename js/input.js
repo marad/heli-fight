@@ -26,8 +26,8 @@ const gameKeys = new Set();
 // ── Pre-allocated input state objects (zero-allocation polling) ────────
 
 const inputStates = [
-  { thrustUp: false, thrustDown: false, yawLeft: false, yawRight: false, tiltLeft: false, tiltRight: false, boost: false, fireMG: false, fireRocket: false },
-  { thrustUp: false, thrustDown: false, yawLeft: false, yawRight: false, tiltLeft: false, tiltRight: false, boost: false, fireMG: false, fireRocket: false },
+  { moveForward: false, moveBack: false, moveLeft: false, moveRight: false, yawLeft: false, yawRight: false, thrustUp: false, thrustDown: false, fireMG: false, fireRocket: false },
+  { moveForward: false, moveBack: false, moveLeft: false, moveRight: false, yawLeft: false, yawRight: false, thrustUp: false, thrustDown: false, fireMG: false, fireRocket: false },
 ];
 
 /** Key binding arrays indexed by player. */
@@ -85,21 +85,22 @@ function onKeyUp(e) {
  * do not store references across frames.
  *
  * @param {number} playerIndex — 0 or 1
- * @returns {{ thrustUp: boolean, thrustDown: boolean, yawLeft: boolean, yawRight: boolean, tiltLeft: boolean, tiltRight: boolean, boost: boolean }}
+ * @returns {{ moveForward: boolean, moveBack: boolean, moveLeft: boolean, moveRight: boolean, yawLeft: boolean, yawRight: boolean, thrustUp: boolean, thrustDown: boolean, fireMG: boolean, fireRocket: boolean }}
  */
 export function getInput(playerIndex) {
   const state = inputStates[playerIndex];
   const keys = bindings[playerIndex];
 
-  state.thrustUp   = pressed.has(keys.thrustUp);
-  state.thrustDown = pressed.has(keys.thrustDown);
-  state.yawLeft    = pressed.has(keys.yawLeft);
-  state.yawRight   = pressed.has(keys.yawRight);
-  state.tiltLeft   = pressed.has(keys.tiltLeft);
-  state.tiltRight  = pressed.has(keys.tiltRight);
-  state.boost      = keys.boost ? pressed.has(keys.boost) : false;
-  state.fireMG     = pressed.has(keys.fireMG);
-  state.fireRocket = pressed.has(keys.fireRocket);
+  state.moveForward = pressed.has(keys.moveForward);
+  state.moveBack    = pressed.has(keys.moveBack);
+  state.moveLeft    = pressed.has(keys.moveLeft);
+  state.moveRight   = pressed.has(keys.moveRight);
+  state.yawLeft     = pressed.has(keys.yawLeft);
+  state.yawRight    = pressed.has(keys.yawRight);
+  state.thrustUp    = pressed.has(keys.thrustUp);
+  state.thrustDown  = pressed.has(keys.thrustDown);
+  state.fireMG      = pressed.has(keys.fireMG);
+  state.fireRocket  = pressed.has(keys.fireRocket);
 
   return state;
 }
