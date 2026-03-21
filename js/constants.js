@@ -121,7 +121,7 @@ export const CHASE_CAM = Object.freeze({
   FOLLOW_DISTANCE: 15,            // units behind helicopter
   FOLLOW_HEIGHT: 6,               // units above helicopter
   FOLLOW_SMOOTHING: 4.0,          // higher = faster follow (multiplied by dt)
-  LOOK_AHEAD: 5,                  // units ahead of helicopter to look at
+  LOOK_AHEAD: 40,                 // units ahead of helicopter to look at — aligns crosshair with firing line
   MIN_HEIGHT_ABOVE_TERRAIN: 3,    // camera never goes below this above terrain
 });
 

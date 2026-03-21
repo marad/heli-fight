@@ -35,12 +35,12 @@ const ROCKET_POOL_SIZE = 16;
 
 // ── Shared geometry & materials (created once) ─────────────────────────
 
-const mgGeo = new BoxGeometry(0.05, 0.05, 0.4);
-const mgMat = new MeshBasicMaterial({ color: 0xffaa00 });
+const mgGeo = new BoxGeometry(0.2, 0.2, 1.2);
+const mgMat = new MeshBasicMaterial({ color: 0xffdd44 });
 
-const rocketGeo = new CylinderGeometry(0.1, 0.1, 0.6, 6);
+const rocketGeo = new CylinderGeometry(0.3, 0.15, 1.5, 6);
 rocketGeo.rotateX(Math.PI / 2); // align along Z for lookAt
-const rocketMat = new MeshBasicMaterial({ color: 0xffffff });
+const rocketMat = new MeshBasicMaterial({ color: 0xff4444 });
 
 // ── Projectile arrays ──────────────────────────────────────────────────
 
