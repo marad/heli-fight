@@ -63,9 +63,9 @@ export const INPUT = Object.freeze({
     yawLeft: 'KeyA',
     yawRight: 'KeyD',
     moveForward: 'KeyY',    // movement group — YHGJ cluster
-    moveBack: 'KeyJ',
+    moveBack: 'KeyH',
     moveLeft: 'KeyG',
-    moveRight: 'KeyH',
+    moveRight: 'KeyJ',
     fireMG: 'KeyT',         // weapons near movement keys per D-04
     fireRocket: 'KeyU',
   }),
