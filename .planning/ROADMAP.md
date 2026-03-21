@@ -111,7 +111,12 @@ Heli-Fight is a browser-based 3D split-screen helicopter combat game for two pla
   3. The match ends when a score limit or time limit is reached, declaring a winner
   4. A post-match statistics screen shows shots fired, accuracy, frags, and ground kills for both players
   5. Either player can pause the game mid-match, and a new match can be started with one keypress without reloading the page
-**Plans**: TBD
+**Plans**:
+  1. Scoring System & Match Timer — Event-driven scoring, match timer, win conditions, GAME constants [`heli-fight-59f5`]
+  2. Game State Machine & Pause — State machine (menu/playing/paused/post-match), pause overlay [`heli-fight-0784`]
+  3. Helicopter Class Selection Menu — Pre-match class picker with stat bars, sequential P1/P2 selection [`heli-fight-ae32`]
+  4. Post-Match Statistics & Restart — Stats screen, accuracy tracking, world regeneration, restart flow [`heli-fight-628a`]
+  5. Game Flow Integration & Validation — Full wiring, edge cases, memory cleanup, success criteria [`heli-fight-8ac5`]
 
 ## Progress
 
@@ -125,7 +130,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 | 3. Helicopter Flight | 5/5 | **Complete** | 2026-03-21 |
 | 4. Weapons & Combat | 5/5 | **Complete** | 2026-03-21 |
 | 5. HUD & Interface | 5/5 | **Complete** | 2026-03-21 |
-| 6. Game Loop & Flow | 0/0 | Not started | - |
+| 6. Game Loop & Flow | 0/5 | **Planned** | - |
 
 ---
 *Created: 2026-03-21*
