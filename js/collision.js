@@ -17,7 +17,7 @@ import { getHeightAt } from './terrain.js';
 import { getBuildingStates } from './buildings.js';
 import { emit } from './events.js';
 import { getSpawnPosition } from './helicopter.js';
-import { TERRAIN, COLLISION } from './constants.js';
+import { TERRAIN, COLLISION, FLIGHT } from './constants.js';
 import { WEAPONS } from './constants.js';
 import { clamp } from './utils.js';
 
@@ -167,8 +167,28 @@ export function updateCollisions(helicopters, dt) {
     // ── Terrain collision ──────────────────────────────────────────
     const terrainH = getHeightAt(px, pz);
     if (py - radius < terrainH) {
-      crashHelicopter(heli, 'terrain');
-      continue;
+      // Check if this is a soft landing or a crash
+      const vel = heli.velocity;
+      const horizontalSpeed = Math.sqrt(vel.x * vel.x + vel.z * vel.z);
+      const descendSpeed = -vel.y; // positive when falling
+
+      // Safe landing: low horizontal speed AND low descent speed AND not shot down
+      const isSoftLanding = horizontalSpeed < FLIGHT.SOFT_LANDING_SPEED_THRESHOLD
+                            && descendSpeed < FLIGHT.SOFT_LANDING_MAX_DESCENT * 1.5
+                            && heli.health > 0;
+
+      if (isSoftLanding) {
+        // Land safely — place on terrain, zero velocity, stay alive
+        heli.position.y = terrainH + radius;
+        heli.velocity.y = 0;
+        // Zero out horizontal velocity too (landed = stopped)
+        heli.velocity.x = 0;
+        heli.velocity.z = 0;
+      } else {
+        // Combat crash or high-speed impact — explode as before
+        crashHelicopter(heli, 'terrain');
+        continue;
+      }
     }
 
     // ── Building collision ─────────────────────────────────────────
