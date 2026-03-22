@@ -111,16 +111,13 @@ export function updatePhysics(helicopters, dt) {
     vel.x += _rightX * lateralForce * dt;
     vel.z += _rightZ * lateralForce * dt;
 
-    // ── Visual tilt (cosmetic — velocity-driven per D-15/D-16) ─────
-    // Tilt is derived from current velocity, not input. This means:
-    // - Tilt persists during coasting (heavy momentum from D-11)
-    // - Tilt magnitude reflects actual speed, not just key presses
-    // - Direction changes cause smooth tilt transitions via lerp
-    const localForwardVel = vel.x * _forwardX + vel.z * _forwardZ;
-    const localRightVel = vel.x * _rightX + vel.z * _rightZ;
-
-    const targetPitch = clamp(localForwardVel / cls.maxSpeed, -1, 1) * FLIGHT.MAX_PITCH * 0.8;
-    const targetRoll = clamp(-localRightVel / cls.maxSpeed, -1, 1) * FLIGHT.MAX_ROLL * 0.8;
+    // ── Visual tilt (cosmetic — input-driven, rotor-pull model) ──────
+    // Tilt follows input direction: pressing forward tilts nose down
+    // (rotors pulling forward), strafe tilts sideways. This matches
+    // real helicopter behavior where tilt CAUSES movement, not the reverse.
+    // Smooth lerp prevents snapping.
+    const targetPitch = moveForwardInput * FLIGHT.MAX_PITCH * 0.8;
+    const targetRoll = -moveStrafeInput * FLIGHT.MAX_ROLL * 0.8;
 
     rot.pitch = lerp(rot.pitch, targetPitch, FLIGHT.TILT_RETURN_SPEED * dt);
     rot.roll = lerp(rot.roll, targetRoll, FLIGHT.TILT_RETURN_SPEED * dt);

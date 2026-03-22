@@ -22,10 +22,10 @@ import { emit } from './events.js';
 // ── Building type definitions ──────────────────────────────────────────
 
 const TYPES = [
-  { name: 'small',     weight: 0.35, geo: () => new BoxGeometry(1, 1, 1),       wRange: [2, 3],   hRange: [3, 5],   dRange: [2, 3] },
-  { name: 'warehouse', weight: 0.30, geo: () => new BoxGeometry(1, 1, 1),       wRange: [4, 6],   hRange: [2, 3],   dRange: [3, 5] },
-  { name: 'silo',      weight: 0.15, geo: () => new CylinderGeometry(1, 1, 1, 8), wRange: [1, 2],   hRange: [4, 6],   dRange: [1, 2] },
-  { name: 'tower',     weight: 0.20, geo: () => new BoxGeometry(1, 1, 1),       wRange: [1.5, 2], hRange: [6, 10],  dRange: [1.5, 2] },
+  { name: 'small',     weight: 0.35, geo: () => new BoxGeometry(1, 1, 1),       wRange: [6, 10],   hRange: [8, 15],   dRange: [6, 10] },
+  { name: 'warehouse', weight: 0.30, geo: () => new BoxGeometry(1, 1, 1),       wRange: [12, 18],  hRange: [6, 10],   dRange: [10, 16] },
+  { name: 'silo',      weight: 0.15, geo: () => new CylinderGeometry(1, 1, 1, 8), wRange: [3, 5],   hRange: [12, 20],  dRange: [3, 5] },
+  { name: 'tower',     weight: 0.20, geo: () => new BoxGeometry(1, 1, 1),       wRange: [5, 7],   hRange: [18, 30],  dRange: [5, 7] },
 ];
 
 // ── State ──────────────────────────────────────────────────────────────
@@ -362,7 +362,7 @@ export function destroyBuilding(buildingId) {
       const dz = b.z + Math.sin(angle) * dist;
       const dy = getHeightAt(dx, dz);
 
-      const size = 0.3 + Math.random() * 0.5;
+      const size = 0.8 + Math.random() * 1.5;
       dummy.position.set(dx, dy + size / 2, dz);
       dummy.scale.set(size, size * (0.5 + Math.random() * 0.5), size);
       dummy.rotation.set(
